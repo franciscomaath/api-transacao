@@ -1,7 +1,6 @@
 package br.com.franciscomaath.api_transacao.controller;
 
-
-import java.net.URI;
+// import java.net.URI;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -28,4 +27,8 @@ public class TransacaoController {
         
         return ResponseEntity.status(HttpStatus.CREATED).body(transacaoSalva);
     }
+
+    // TO-DO: @DeleteMapping para zerar o ArrayList DELETE /transacao
+
+    // TO-DO: GET /estatistica
 }
