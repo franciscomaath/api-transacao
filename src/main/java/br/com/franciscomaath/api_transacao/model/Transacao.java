@@ -6,9 +6,6 @@ import java.util.Objects;
 import br.com.franciscomaath.api_transacao.validation.annotation.DataNoPassado;
 import jakarta.validation.constraints.*;
 
-// import jakarta.validation.constraints.NotNull;
-// import jakarta.validation.constraints.Positive;
-
 public class Transacao {
     
     // private Long id;
@@ -25,18 +22,9 @@ public class Transacao {
 
     // public Transacao(Long id, Double valor, OffsetDateTime dataHora){
     public Transacao(Double valor, OffsetDateTime dataHora){
-        // this.id = id;
         this.valor = valor;
         this.dataHora = dataHora;
     }
-    
-    // public Long getId() {
-    //     return id;
-    // }
-
-    // public void setId(Long id) {
-    //     this.id = id;
-    // }
 
     public Double getValor() {
         return valor;
@@ -62,11 +50,4 @@ public class Transacao {
         return Double.compare(transacao.valor, valor) == 0 && Objects.equals(dataHora, transacao.dataHora);
     }
 
-    // @Override
-    // public String to
-
-    // @Override
-    // public int HashCode() {
-    //     return Objects.hash(id, valor, dataHora);
-    // }
 }
