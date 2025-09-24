@@ -107,6 +107,3 @@ Retorna as estatísticas consolidadas de todas as transações realizadas nos ú
     ```
 
 A API estará disponível em `http://localhost:8080`.
-      "valor": 12.3,
-      "dataHora": "2025-09-24T20:30:00.000Z"
-  }
