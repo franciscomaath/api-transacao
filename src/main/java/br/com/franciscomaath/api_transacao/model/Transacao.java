@@ -5,25 +5,26 @@ import java.util.Objects;
 
 public class Transacao {
     
-    private Long id;
+    // private Long id;
     private Double valor;
     private OffsetDateTime dataHora;
 
     public Transacao(){}
 
-    public Transacao(Long id, Double valor, OffsetDateTime dataHora){
-        this.id = id;
+    // public Transacao(Long id, Double valor, OffsetDateTime dataHora){
+    public Transacao(Double valor, OffsetDateTime dataHora){
+        // this.id = id;
         this.valor = valor;
         this.dataHora = dataHora;
     }
     
-    public Long getId() {
-        return id;
-    }
+    // public Long getId() {
+    //     return id;
+    // }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    // public void setId(Long id) {
+    //     this.id = id;
+    // }
 
     public Double getValor() {
         return valor;
@@ -46,8 +47,11 @@ public class Transacao {
         if(this == o) return true;
         if(o == null || getClass() != o.getClass()) return false;
         Transacao transacao = (Transacao) o;
-        return Double.compare(transacao.valor, valor) == 0 && Objects.equals(id, transacao.id) && Objects.equals(dataHora, transacao.dataHora);
+        return Double.compare(transacao.valor, valor) == 0 && Objects.equals(dataHora, transacao.dataHora);
     }
+
+    // @Override
+    // public String to
 
     // @Override
     // public int HashCode() {
