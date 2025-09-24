@@ -3,17 +3,22 @@ package br.com.franciscomaath.api_transacao.model;
 import java.time.OffsetDateTime;
 import java.util.Objects;
 
+import br.com.franciscomaath.api_transacao.validation.annotation.DataNoPassado;
+import jakarta.validation.constraints.*;
+
 // import jakarta.validation.constraints.NotNull;
 // import jakarta.validation.constraints.Positive;
 
 public class Transacao {
     
-    // TO-DO: Fazer validação do valor positivo e não-nulo.
-
     // private Long id;
+
+    @NotNull(message = "O valor não pode ser nulo.")
+    @Positive(message = "O valor não pode ser negativo.")
     private Double valor;
 
-    // TO-DO: Fazer validação da hora estritamente no passado.
+    @NotNull(message = "A data não pode ser nula.")
+    @DataNoPassado
     private OffsetDateTime dataHora;
 
     public Transacao(){}

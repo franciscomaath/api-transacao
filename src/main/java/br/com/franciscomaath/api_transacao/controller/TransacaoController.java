@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import br.com.franciscomaath.api_transacao.model.Transacao;
 import br.com.franciscomaath.api_transacao.repository.TransacaoRepository;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/transacao")
@@ -20,11 +21,9 @@ public class TransacaoController {
     private TransacaoRepository transacaoRepository;
 
     @PostMapping
-    private ResponseEntity<Transacao> createTransacao(@RequestBody Transacao transacao){
+    private ResponseEntity<Transacao> createTransacao(@Valid @RequestBody Transacao transacao){
         Transacao transacaoSalva = transacaoRepository.save(transacao);
-
         // URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(transacaoSalva.getId()).toUri();
-        
         return ResponseEntity.status(HttpStatus.CREATED).body(transacaoSalva);
     }
 
