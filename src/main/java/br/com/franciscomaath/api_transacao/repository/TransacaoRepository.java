@@ -1,5 +1,6 @@
 package br.com.franciscomaath.api_transacao.repository;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 // import java.util.Map;
@@ -29,6 +30,20 @@ public class TransacaoRepository {
 
     public List<Transacao> findAll(){
         return transacoes;
+    }
+
+    public List<Transacao> findAllLast60Secs(){
+        List<Transacao> transacoes_rec = new ArrayList<>();
+
+        OffsetDateTime odt = OffsetDateTime.now().minusMinutes(1);
+
+        for(Transacao t : transacoes){
+            if(t.getDataHora().compareTo(odt) >= 0){
+                transacoes_rec.add(t);
+            }
+        }
+
+        return transacoes_rec;
     }
 
 }

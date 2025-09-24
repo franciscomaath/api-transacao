@@ -19,7 +19,7 @@ public class EstatisticaService {
     }
 
     public EstatisticaResponseDTO calcularEstatisticas(){
-        List<Transacao> transacoes = transacaoRepository.findAll();
+        List<Transacao> transacoes = transacaoRepository.findAllLast60Secs();
 
         DoubleSummaryStatistics stats = transacoes.stream().mapToDouble(Transacao::getValor).summaryStatistics();
         
