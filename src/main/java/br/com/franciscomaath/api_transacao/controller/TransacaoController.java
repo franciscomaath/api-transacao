@@ -24,8 +24,7 @@ public class TransacaoController {
         // URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(transacaoSalva.getId()).toUri();
         return ResponseEntity.status(HttpStatus.CREATED).body(transacaoSalva);
     }
-
-    // TO-DO: @DeleteMapping para zerar o ArrayList DELETE /transacao
+    
     @DeleteMapping
     private ResponseEntity<Void> deleteTransacoes(){
         transacaoRepository.delete();

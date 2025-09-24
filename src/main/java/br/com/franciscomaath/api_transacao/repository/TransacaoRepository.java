@@ -27,4 +27,8 @@ public class TransacaoRepository {
         return transacoes;
     }
 
+    public List<Transacao> findAll(){
+        return transacoes;
+    }
+
 }
