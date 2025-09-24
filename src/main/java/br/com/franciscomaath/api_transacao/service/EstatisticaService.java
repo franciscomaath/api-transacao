@@ -24,10 +24,11 @@ public class EstatisticaService {
         DoubleSummaryStatistics stats = transacoes.stream().mapToDouble(Transacao::getValor).summaryStatistics();
         
         return new EstatisticaResponseDTO(
+            stats.getCount(), 
             stats.getSum(), 
-            stats.getAverage(), 
-            stats.getMax(),
+            stats.getAverage(),
             stats.getMin(), 
-            stats.getCount());
+            stats.getMax());
     }
+    // double count, double sum, double avg, double min, double max)
 }
